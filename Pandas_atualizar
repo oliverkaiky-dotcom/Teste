@@ -1,6 +1,7 @@
 #importe os dados e apresente todas as informações possiveis usando o pd
 import numpy as np
 import matplotlib.pyplot as ml
+#kaiky
 
 
 import pandas as pd
