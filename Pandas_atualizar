@@ -1,0 +1,96 @@
+#importe os dados e apresente todas as informações possiveis usando o pd
+import numpy as np
+import matplotlib.pyplot as ml
+
+
+import pandas as pd
+
+
+caminho = "/content/Exercicios.xlsx"
+
+df = pd.read_excel(caminho,usecols="A:B",nrows=12)
+
+
+
+display(df)
+
+
+print("-"*30)
+
+
+#crie uma coluna com a vendas anual
+
+df["preço"]=df["Vendas"]*33.5
+
+display(df)
+
+
+print("-"*20)
+
+#filtra so as vendas acima de 70
+
+filtro = df[df['Vendas']>60]
+
+display(filtro)
+
+#e com as vendas acima de 70, conte quanto itens
+
+contar = filtro['Vendas'].count()
+
+print("-"*20)
+
+print(f'O total de termos é: {contar}')
+
+print("-"*30)
+
+filtro['Vendas'].describe()
+
+print("-"*30)
+
+
+df.info()
+
+
+print("-"*30)
+
+
+soma = filtro['Vendas'].sum()
+
+media = filtro['Vendas'].mean()
+
+maximo = filtro['Vendas'].max()
+
+mínimo = filtro['Vendas'].min()
+
+desvio = filtro['Vendas'].std()
+
+quadrado = filtro['Vendas']**2
+
+contar = filtro['Vendas'].count()
+
+classificar = filtro['Vendas'].sort_values()
+
+classif = filtro['Vendas'].sort_values(ascending=False)
+
+
+print(f'O valor da soma dos termos é: {soma}')
+
+print(f'O valor da media dos termos é: {media}')
+
+print(f'O valor da maximo dos termos é: {maximo}')
+
+print(f'O valor da minimo dos termos é: {mínimo}')
+
+print(f'O valor da desvio dos termos é: {desvio:.2f}')
+
+display(quadrado)
+
+print(f'O valor da contar dos termos é: {contar}')
+
+display(classificar)
+
+display(classif)
+
+
+
+df
